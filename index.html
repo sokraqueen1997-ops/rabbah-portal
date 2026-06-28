@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>بوابة تفعيل التاجر — رباح</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green:       #1a6641;
+    --green-light: #e8f5ee;
+    --green-mid:   #2d8a57;
+    --green-border:#b2d9c2;
+    --ink:         #111810;
+    --ink-mid:     #3a4039;
+    --ink-muted:   #7a8578;
+    --ink-faint:   #b8bdb6;
+    --surface:     #ffffff;
+    --surface-1:   #f5f7f5;
+    --surface-2:   #eef1ee;
+    --border:      #dde3dd;
+    --border-strong:#c2ccc2;
+    --danger:      #c0392b;
+    --danger-bg:   #fdf0ee;
+    --danger-border:#f0b9b3;
+    --warn-bg:     #fffbf0;
+    --warn-border: #f0d99a;
+    --radius-sm:   6px;
+    --radius:      10px;
+    --radius-lg:   16px;
+    --font: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+  }
+
+  html { font-size: 16px; scroll-behavior: smooth; }
+  body {
+    font-family: var(--font);
+    background: var(--surface-1);
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  /* ── TOP BAR ── */
+  .topbar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .topbar-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .logo-mark {
+    width: 32px; height: 32px;
+    background: var(--green);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .logo-mark i { color: #fff; font-size: 17px; }
+  .logo-text { font-size: 15px; font-weight: 600; color: var(--ink); letter-spacing: -0.01em; }
+  .logo-sub  { font-size: 11px; color: var(--ink-muted); margin-top: 1px; }
+  .lang-toggle {
+    display: flex; gap: 4px;
+    background: var(--surface-2);
+    border-radius: 20px;
+    padding: 3px;
+  }
+  .lang-btn {
+    padding: 4px 14px;
+    border-radius: 16px;
+    border: none;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    background: transparent;
+    color: var(--ink-muted);
+    font-family: var(--font);
+    transition: all 0.15s;
+  }
+  .lang-btn.active {
+    background: var(--surface);
+    color: var(--green);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+
+  /* ── PROGRESS HEADER ── */
+  .progress-header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 2rem;
+  }
+  .steps-row {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+  .step {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    position: relative;
+  }
+  .step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    right: -50%;
+    top: 14px;
+    width: 100%;
+    height: 1px;
+    background: var(--border);
+    z-index: 0;
+  }
+  .step.done:not(:last-child)::after { background: var(--green-mid); }
+  .step-circle {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border-strong);
+    background: var(--surface);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 600;
+    color: var(--ink-muted);
+    z-index: 1;
+    flex-shrink: 0;
+    transition: all 0.2s;
+  }
+  .step.active .step-circle {
+    border-color: var(--green);
+    background: var(--green);
+    color: #fff;
+  }
+  .step.done .step-circle {
+    border-color: var(--green-mid);
+    background: var(--green-light);
+    color: var(--green);
+  }
+  .step-label {
+    font-size: 11px;
+    color: var(--ink-muted);
+    white-space: nowrap;
+    display: none;
+  }
+  @media (min-width: 500px) { .step-label { display: block; } }
+  .step.active .step-label { color: var(--green); font-weight: 500; }
+  .step.done .step-label  { color: var(--ink-mid); }
+
+  /* ── MAIN ── */
+  .main {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 4rem;
+  }
+
+  /* ── SCREEN ── */
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  /* ── CARD ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+  }
+  .card-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-mid);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-title i { font-size: 16px; color: var(--green); }
+
+  /* ── FORM FIELDS ── */
+  .field-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .field-grid.single { grid-template-columns: 1fr; }
+  .field { display: flex; flex-direction: column; gap: 5px; }
+  .field label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ink-mid);
+  }
+  .field label span.req { color: var(--danger); margin-right: 2px; }
+  .field input, .field select, .field textarea {
+    padding: 9px 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-family: var(--font);
+    color: var(--ink);
+    background: var(--surface);
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    width: 100%;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(26,102,65,0.08);
+  }
+  .field input::placeholder, .field textarea::placeholder { color: var(--ink-faint); }
+  .field select { cursor: pointer; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%237a8578' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: left 12px center; }
+  html[dir="ltr"] .field select { background-position: right 12px center; }
+  .field textarea { resize: vertical; min-height: 80px; line-height: 1.6; }
+  .field-hint { font-size: 11px; color: var(--ink-muted); margin-top: 2px; }
+  .field-error { font-size: 11px; color: var(--danger); margin-top: 2px; display: none; }
+  .field.invalid input, .field.invalid select { border-color: var(--danger); }
+  .field.invalid .field-error { display: block; }
+
+  /* ── FILE CARDS ── */
+  .files-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  @media (max-width: 480px) { .files-grid { grid-template-columns: 1fr; } }
+
+  .file-card {
+    border: 1.5px dashed var(--border-strong);
+    border-radius: var(--radius);
+    padding: 1rem;
+    cursor: pointer;
+    transition: all 0.15s;
+    position: relative;
+    background: var(--surface);
+    user-select: none;
+  }
+  .file-card:hover { border-color: var(--green); background: var(--green-light); }
+  .file-card.uploaded {
+    border: 1.5px solid var(--green-mid);
+    background: var(--green-light);
+    border-style: solid;
+  }
+  .file-card.error-card { border-color: var(--danger); background: var(--danger-bg); }
+
+  .file-card-icon {
+    width: 38px; height: 38px;
+    border-radius: 8px;
+    background: var(--surface-2);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 10px;
+    transition: background 0.15s;
+  }
+  .file-card.uploaded .file-card-icon { background: var(--green); }
+  .file-card-icon i { font-size: 19px; color: var(--ink-muted); }
+  .file-card.uploaded .file-card-icon i { color: #fff; }
+
+  .file-card-name {
+    font-size: 13px; font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 3px;
+  }
+  .file-card-hint {
+    font-size: 11px;
+    color: var(--ink-muted);
+    line-height: 1.4;
+  }
+  .file-card.uploaded .file-card-hint { color: var(--green); }
+
+  .file-badge {
+    position: absolute;
+    top: 8px; left: 8px;
+    font-size: 9px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 10px;
+    letter-spacing: 0.03em;
+  }
+  html[dir="ltr"] .file-badge { left: auto; right: 8px; }
+  .badge-req   { background: #fde8e6; color: var(--danger); }
+  .badge-opt   { background: var(--surface-2); color: var(--ink-muted); }
+  .badge-ok    { background: var(--green-light); color: var(--green); }
+
+  .file-name-display {
+    font-size: 10px;
+    color: var(--green);
+    margin-top: 4px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 120px;
+  }
+
+  /* ── PROGRESS BAR ── */
+  .upload-progress {
+    margin-bottom: 1rem;
+  }
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin-bottom: 6px;
+  }
+  .progress-track {
+    height: 4px;
+    background: var(--surface-2);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--green-mid);
+    border-radius: 4px;
+    transition: width 0.4s ease;
+  }
+
+  /* ── INFO BANNER ── */
+  .info-banner {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: var(--warn-bg);
+    border: 1px solid var(--warn-border);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    font-size: 12px;
+    color: var(--ink-mid);
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+  .info-banner i { font-size: 16px; color: #b07d1a; margin-top: 1px; flex-shrink: 0; }
+
+  /* ── BUTTONS ── */
+  .btn-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 1.5rem;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 10px 22px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 500;
+    font-family: var(--font);
+    cursor: pointer;
+    border: none;
+    transition: all 0.15s;
+  }
+  .btn-primary {
+    background: var(--green);
+    color: #fff;
+    flex: 1;
+  }
+  .btn-primary:hover:not(:disabled) { background: var(--green-mid); }
+  .btn-primary:disabled { background: var(--border-strong); color: var(--ink-faint); cursor: not-allowed; }
+  .btn-ghost {
+    background: transparent;
+    color: var(--ink-muted);
+    border: 1px solid var(--border-strong);
+  }
+  .btn-ghost:hover { background: var(--surface-2); }
+
+  /* ── SUCCESS SCREEN ── */
+  .success-wrap {
+    text-align: center;
+    padding: 3rem 1rem;
+  }
+  .success-ring {
+    width: 72px; height: 72px;
+    border-radius: 50%;
+    background: var(--green-light);
+    border: 2px solid var(--green-border);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.5rem;
+  }
+  .success-ring i { font-size: 34px; color: var(--green); }
+  .success-title {
+    font-size: 20px; font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+  }
+  .success-body {
+    font-size: 14px; color: var(--ink-muted);
+    max-width: 380px;
+    margin: 0 auto 2rem;
+    line-height: 1.7;
+  }
+  .summary-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem 1.5rem;
+    text-align: right;
+    margin-bottom: 1.5rem;
+  }
+  html[dir="ltr"] .summary-card { text-align: left; }
+  .summary-title {
+    font-size: 11px; font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+    margin-bottom: 1rem;
+  }
+  .summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+  }
+  .summary-row:last-child { border-bottom: none; }
+  .summary-row span:first-child { color: var(--ink-muted); }
+  .summary-row span:last-child  { font-weight: 500; color: var(--ink); }
+  .summary-row .ok { color: var(--green); }
+
+  .ref-code {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 8px 16px;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--ink-mid);
+    margin-top: 1rem;
+  }
+  .ref-code i { font-size: 14px; color: var(--ink-faint); cursor: pointer; }
+  .ref-code i:hover { color: var(--green); }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--ink);
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    opacity: 0;
+    transition: all 0.3s;
+    z-index: 999;
+    white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .toast i { font-size: 15px; color: #6af0a8; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 480px) {
+    .topbar { padding: 0 1rem; }
+    .main { padding: 1.25rem 0.75rem 3rem; }
+    .card { padding: 1.25rem; }
+    .field-grid { grid-template-columns: 1fr; }
+    .progress-header { padding: 0.75rem 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<header class="topbar">
+  <div class="topbar-logo">
+    <div class="logo-mark"><i class="ti ti-device-tablet"></i></div>
+    <div>
+      <div class="logo-text" id="lbl-brand">رباح</div>
+      <div class="logo-sub" id="lbl-brand-sub">بوابة تفعيل التاجر</div>
+    </div>
+  </div>
+  <div class="lang-toggle">
+    <button class="lang-btn active" onclick="setLang('ar')" id="btn-ar">عربي</button>
+    <button class="lang-btn" onclick="setLang('en')" id="btn-en">EN</button>
+  </div>
+</header>
+
+<!-- STEP PROGRESS -->
+<div class="progress-header">
+  <div class="steps-row" id="steps-row">
+    <div class="step active" id="step-1">
+      <div class="step-circle" id="sc-1">1</div>
+      <div class="step-label" id="sl-1">معلومات التاجر</div>
+    </div>
+    <div class="step" id="step-2">
+      <div class="step-circle" id="sc-2">2</div>
+      <div class="step-label" id="sl-2">تفاصيل الموقع</div>
+    </div>
+    <div class="step" id="step-3">
+      <div class="step-circle" id="sc-3">3</div>
+      <div class="step-label" id="sl-3">رفع المستندات</div>
+    </div>
+    <div class="step" id="step-4">
+      <div class="step-circle" id="sc-4"><i class="ti ti-check" style="font-size:12px"></i></div>
+      <div class="step-label" id="sl-4">تأكيد الإرسال</div>
+    </div>
+  </div>
+</div>
+
+<main class="main">
+
+  <!-- ══ SCREEN 1: MERCHANT INFO ══ -->
+  <div class="screen active" id="screen-1">
+    <div class="card">
+      <div class="card-title"><i class="ti ti-user-circle"></i> <span id="s1-title">معلومات التاجر</span></div>
+      <div class="field-grid">
+        <div class="field" id="f-merchant-name">
+          <label><span class="req">*</span> <span id="lbl-mname">اسم التاجر</span></label>
+          <input type="text" id="merchant-name" placeholder="مثال: محمد العمري" />
+          <span class="field-error" id="e-mname">هذا الحقل مطلوب</span>
+        </div>
+        <div class="field" id="f-merchant-phone">
+          <label><span class="req">*</span> <span id="lbl-mphone">رقم الجوال</span></label>
+          <input type="tel" id="merchant-phone" placeholder="05XXXXXXXX" />
+          <span class="field-error" id="e-mphone">أدخل رقم جوال صحيح</span>
+        </div>
+        <div class="field" id="f-merchant-cr">
+          <label><span class="req">*</span> <span id="lbl-mcr">رقم السجل التجاري</span></label>
+          <input type="text" id="merchant-cr" placeholder="10XXXXXXXX" maxlength="10" />
+          <span class="field-error" id="e-mcr">أدخل رقم السجل التجاري</span>
+        </div>
+        <div class="field" id="f-merchant-email">
+          <label><span id="lbl-memail">البريد الإلكتروني</span></label>
+          <input type="email" id="merchant-email" placeholder="example@email.com" />
+          <span class="field-hint" id="h-memail">اختياري</span>
+        </div>
+        <div class="field" id="f-merchant-type">
+          <label><span class="req">*</span> <span id="lbl-mtype">نشاط التجاري</span></label>
+          <select id="merchant-type">
+            <option value="" id="opt-select">-- اختر النشاط --</option>
+            <option value="charity" id="opt-charity">جمعية خيرية</option>
+            <option value="self-donate" id="opt-self-donate">تبرع ذاتي</option>
+            <option value="self-sell" id="opt-self-sell">بيع ذاتي</option>
+            <option value="other" id="opt-other-type">أخرى</option>
+          </select>
+          <span class="field-error" id="e-mtype">اختر نوع النشاط</span>
+        </div>
+        <div class="field" id="f-merchant-bank">
+          <label><span id="lbl-mbank">البنك</span></label>
+          <select id="merchant-bank">
+            <option value="">-- اختياري --</option>
+            <option>الراجحي</option>
+            <option>الأهلي</option>
+            <option>الرياض</option>
+            <option>سامبا</option>
+            <option>البلاد</option>
+            <option>الإنماء</option>
+            <option>العربي الوطني</option>
+            <option>أخرى</option>
+          </select>
+        </div>
+        <div class="field" id="f-machine-type">
+          <label><span class="req">*</span> <span id="lbl-machine-type">نوع المكينة</span></label>
+          <select id="machine-type">
+            <option value="" id="opt-machine-select">-- اختر نوع المكينة --</option>
+            <option value="z80" id="opt-z80">Z80</option>
+            <option value="a920" id="opt-a920">A920</option>
+            <option value="s800" id="opt-s800">S800</option>
+            <option value="v240m" id="opt-v240m">V240m</option>
+            <option value="other-machine" id="opt-other-machine">أخرى</option>
+          </select>
+          <span class="field-error" id="e-machine-type">اختر نوع المكينة</span>
+        </div>
+        <div class="field" id="f-integration-type">
+          <label><span class="req">*</span> <span id="lbl-integration-type">نوع الإنتجريشن</span></label>
+          <select id="integration-type">
+            <option value="" id="opt-integration-select">-- اختر نوع الإنتجريشن --</option>
+            <option value="standalone" id="opt-standalone">Standalone</option>
+            <option value="cloud" id="opt-cloud">Cloud Integration</option>
+            <option value="local" id="opt-local">Local Integration</option>
+            <option value="semi-integrated" id="opt-semi">Semi-Integrated</option>
+            <option value="other-int" id="opt-other-int">أخرى</option>
+          </select>
+          <span class="field-error" id="e-integration-type">اختر نوع الإنتجريشن</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="goNext(1)" id="btn-next-1">
+        <span id="lbl-next1">التالي</span>
+        <i class="ti ti-arrow-left"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- ══ SCREEN 2: LOCATION ══ -->
+  <div class="screen" id="screen-2">
+    <div class="card">
+      <div class="card-title"><i class="ti ti-map-pin"></i> <span id="s2-title">تفاصيل الموقع</span></div>
+      <div class="field-grid">
+        <div class="field" id="f-city">
+          <label><span class="req">*</span> <span id="lbl-city">المدينة</span></label>
+          <select id="city">
+            <option value="">-- اختر المدينة --</option>
+            <option>الرياض</option>
+            <option>جدة</option>
+            <option>مكة المكرمة</option>
+            <option>المدينة المنورة</option>
+            <option>الدمام</option>
+            <option>الخبر</option>
+            <option>أبها</option>
+            <option>تبوك</option>
+            <option>أخرى</option>
+          </select>
+          <span class="field-error" id="e-city">اختر المدينة</span>
+        </div>
+        <div class="field" id="f-district">
+          <label><span id="lbl-district">الحي</span></label>
+          <input type="text" id="district" placeholder="مثال: العليا" />
+        </div>
+        <div class="field field-grid single" id="f-address" style="grid-column: 1 / -1;">
+          <label><span class="req">*</span> <span id="lbl-address">العنوان المختصر</span></label>
+          <input type="text" id="address" placeholder="مثال: طريق الملك فهد، العليا" />
+          <span class="field-error" id="e-address">أدخل العنوان</span>
+        </div>
+        <div class="field" id="f-terminal-count">
+          <label><span class="req">*</span> <span id="lbl-terminals">عدد الأجهزة</span></label>
+          <select id="terminal-count">
+            <option value="">-- اختر --</option>
+            <option>1</option><option>2</option><option>3</option>
+            <option>4</option><option>5</option><option>+5</option>
+          </select>
+          <span class="field-error" id="e-terminals">حدد عدد الأجهزة</span>
+        </div>
+        <div class="field" id="f-install-date">
+          <label><span class="req">*</span> <span id="lbl-install">تاريخ تفعيل الجهاز</span></label>
+          <input type="date" id="install-date" />
+          <span class="field-error" id="e-install">حدد تاريخ التفعيل</span>
+        </div>
+        <div class="field" id="f-gmaps" style="grid-column: 1 / -1;">
+          <label><span class="req">*</span> <span id="lbl-gmaps">رابط الموقع (Google Maps)</span></label>
+          <input type="url" id="gmaps-link" placeholder="https://maps.app.goo.gl/..." />
+          <span class="field-error" id="e-gmaps">أدخل رابط الموقع على خرائط جوجل</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-ghost" onclick="goBack(2)" id="btn-back-2">
+        <i class="ti ti-arrow-right"></i>
+        <span id="lbl-back2">رجوع</span>
+      </button>
+      <button class="btn btn-primary" onclick="goNext(2)" id="btn-next-2">
+        <span id="lbl-next2">التالي</span>
+        <i class="ti ti-arrow-left"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- ══ SCREEN 3: DOCUMENTS ══ -->
+  <div class="screen" id="screen-3">
+
+    <div class="info-banner">
+      <i class="ti ti-info-circle"></i>
+      <span id="lbl-doc-info">المستندات المطلوبة ضرورية لإتمام عملية التفعيل. الملفات المقبولة: PDF، JPG، PNG — حجم أقصى 10 ميغابايت لكل ملف.</span>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><i class="ti ti-files"></i> <span id="s3-title">المستندات المطلوبة</span></div>
+
+      <div class="upload-progress">
+        <div class="progress-meta">
+          <span id="lbl-upload-prog">تقدم الرفع</span>
+          <span id="upload-count">0 / 5</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="upload-bar" style="width:0%"></div></div>
+      </div>
+
+      <div class="files-grid" id="files-grid"></div>
+    </div>
+
+    <div class="card" style="margin-top:0">
+      <div class="card-title"><i class="ti ti-message-circle"></i> <span id="s3-notes-title">ملاحظات للفريق</span></div>
+      <div class="field">
+        <textarea id="notes" placeholder="أي تفاصيل إضافية تريد إيصالها لفريق الـ Onboarding..."></textarea>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-ghost" onclick="goBack(3)" id="btn-back-3">
+        <i class="ti ti-arrow-right"></i>
+        <span id="lbl-back3">رجوع</span>
+      </button>
+      <button class="btn btn-primary" id="btn-submit" onclick="handleSubmit()">
+        <i class="ti ti-send"></i>
+        <span id="lbl-submit">إرسال الطلب</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ══ SCREEN 4: SUCCESS ══ -->
+  <div class="screen" id="screen-4">
+    <div class="success-wrap">
+      <div class="success-ring"><i class="ti ti-circle-check"></i></div>
+      <h2 class="success-title" id="lbl-success-title">تم استلام طلبك بنجاح</h2>
+      <p class="success-body" id="lbl-success-body">
+        سيقوم فريق الـ Onboarding بمراجعة مستنداتك والتواصل معك خلال 24 ساعة عمل لإتمام تفعيل جهازك.
+      </p>
+
+      <div class="summary-card" id="summary-card"></div>
+
+      <div class="ref-code" id="ref-code">
+        <span id="ref-code-text"></span>
+        <i class="ti ti-copy" onclick="copyRef()" title="نسخ"></i>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- Hidden file input -->
+<input type="file" id="file-input" style="display:none" accept=".pdf,.jpg,.jpeg,.png" />
+
+<!-- Toast -->
+<div class="toast" id="toast">
+  <i class="ti ti-circle-check"></i>
+  <span id="toast-msg"></span>
+</div>
+
+<script>
+// ── STATE ──
+let currentLang = 'ar';
+const uploads = {};
+
+const DOCS = [
+  { id:'cr',       ar:'السجل التجاري',    en:'Commercial Register', hint_ar:'PDF أو صورة واضحة', hint_en:'PDF or clear image', icon:'ti-building-store', req:true },
+  { id:'national', ar:'الهوية الوطنية',    en:'National ID',         hint_ar:'وجهان — أمام وخلف',  hint_en:'Front & back',       icon:'ti-id',            req:true },
+  { id:'lease',    ar:'عقد الإيجار',       en:'Lease Contract',      hint_ar:'عقد ساري المفعول',   hint_en:'Valid contract',     icon:'ti-file-text',     req:true },
+  { id:'location', ar:'صورة الموقع',       en:'Location Photo',      hint_ar:'صورة خارجية للمحل',  hint_en:'Exterior shop photo',icon:'ti-map-pin',       req:true },
+  { id:'machine',  ar:'صورة المكينة',      en:'Machine Photo',       hint_ar:'صورة واضحة للجهاز',  hint_en:'Clear device photo', icon:'ti-device-tablet', req:true },
+  { id:'other',    ar:'مستند إضافي',       en:'Additional Document', hint_ar:'اختياري',            hint_en:'Optional',           icon:'ti-paperclip',     req:false },
+];
+
+const REQ_COUNT = DOCS.filter(d=>d.req).length;
+let activeDocId = null;
+
+// ── LANGUAGE ──
+const T = {
+  ar: {
+    brand:'رباح', brandSub:'بوابة تفعيل التاجر',
+    sl1:'معلومات التاجر', sl2:'تفاصيل الموقع', sl3:'رفع المستندات', sl4:'تأكيد الإرسال',
+    s1:'معلومات التاجر', s2:'تفاصيل الموقع', s3:'المستندات المطلوبة', s3notes:'ملاحظات للفريق',
+    mname:'اسم التاجر', mphone:'رقم الجوال', mcr:'رقم السجل التجاري',
+    memail:'البريد الإلكتروني', mtype:'نشاط التجاري', mbank:'البنك',
+    machineType:'نوع المكينة', integrationType:'نوع الإنتجريشن',
+    city:'المدينة', district:'الحي', address:'العنوان المختصر',
+    terminals:'عدد الأجهزة', install:'تاريخ تفعيل الجهاز',
+    gmaps:'رابط الموقع (Google Maps)',
+    h_memail:'اختياري',
+    docInfo:'المستندات المطلوبة ضرورية لإتمام عملية التفعيل. الملفات المقبولة: PDF، JPG، PNG — حجم أقصى 10 ميغابايت لكل ملف.',
+    uploadProg:'تقدم الرفع',
+    notes:'أي تفاصيل إضافية تريد إيصالها لفريق الـ Onboarding...',
+    next:'التالي', back:'رجوع', submit:'إرسال الطلب',
+    req:'مطلوب', opt:'اختياري', uploaded:'تم الرفع',
+    successTitle:'تم استلام طلبك بنجاح',
+    successBody:'سيقوم فريق الـ Onboarding بمراجعة مستنداتك والتواصل معك خلال 24 ساعة عمل لإتمام تفعيل جهازك.',
+    sumMerchant:'التاجر', sumPhone:'الجوال', sumCR:'السجل التجاري',
+    sumCity:'المدينة', sumDocs:'المستندات', sumMachine:'نوع المكينة', sumIntg:'الإنتجريشن',
+    sumFilesVal: (n) => n + ' ملف مرفوع',
+    refLabel:'رقم المرجع',
+    toastCopied:'تم النسخ',
+    toastFile:(name)=> 'تم رفع: ' + name,
+    dir:'rtl',
+    optSelect:'-- اختر النشاط --', optCharity:'جمعية خيرية', optSelfDonate:'تبرع ذاتي',
+    optSelfSell:'بيع ذاتي', optOther:'أخرى',
+    optMachineSelect:'-- اختر نوع المكينة --',
+    optIntSelect:'-- اختر نوع الإنتجريشن --',
+    eMname:'هذا الحقل مطلوب', eMphone:'أدخل رقم جوال صحيح', eMcr:'أدخل رقم السجل التجاري',
+    eMtype:'اختر نوع النشاط', eMachine:'اختر نوع المكينة', eIntg:'اختر نوع الإنتجريشن',
+    eCity:'اختر المدينة', eAddress:'أدخل العنوان', eTerminals:'حدد عدد الأجهزة',
+    eInstall:'حدد تاريخ التفعيل', eGmaps:'أدخل رابط الموقع على خرائط جوجل',
+  },
+  en: {
+    brand:'Rabbah', brandSub:'Merchant Activation Portal',
+    sl1:'Merchant Info', sl2:'Location', sl3:'Documents', sl4:'Confirmation',
+    s1:'Merchant Information', s2:'Location Details', s3:'Required Documents', s3notes:'Notes for the team',
+    mname:'Merchant Name', mphone:'Phone Number', mcr:'Commercial Register No.',
+    memail:'Email Address', mtype:'Business Type', mbank:'Bank',
+    machineType:'Machine Type', integrationType:'Integration Type',
+    city:'City', district:'District', address:'Short Address',
+    terminals:'Number of Devices', install:'Device Activation Date',
+    gmaps:'Google Maps Link',
+    h_memail:'Optional',
+    docInfo:'Required documents are needed to complete activation. Accepted formats: PDF, JPG, PNG — max 10 MB per file.',
+    uploadProg:'Upload progress',
+    notes:'Any additional details you want to pass to the Onboarding team...',
+    next:'Next', back:'Back', submit:'Submit Request',
+    req:'Required', opt:'Optional', uploaded:'Uploaded',
+    successTitle:'Request received successfully',
+    successBody:'The Onboarding team will review your documents and contact you within 24 business hours to complete your device setup.',
+    sumMerchant:'Merchant', sumPhone:'Phone', sumCR:'Commercial Register',
+    sumCity:'City', sumDocs:'Documents', sumMachine:'Machine Type', sumIntg:'Integration',
+    sumFilesVal: (n) => n + ' file(s) uploaded',
+    refLabel:'Reference No.',
+    toastCopied:'Copied!',
+    toastFile:(name)=> 'Uploaded: ' + name,
+    dir:'ltr',
+    optSelect:'-- Select type --', optCharity:'Charity', optSelfDonate:'Self Donation',
+    optSelfSell:'Self Sale', optOther:'Other',
+    optMachineSelect:'-- Select machine type --',
+    optIntSelect:'-- Select integration type --',
+    eMname:'This field is required', eMphone:'Enter a valid phone number', eMcr:'Enter commercial register number',
+    eMtype:'Select business type', eMachine:'Select machine type', eIntg:'Select integration type',
+    eCity:'Select city', eAddress:'Enter address', eTerminals:'Select number of devices',
+    eInstall:'Select activation date', eGmaps:'Enter Google Maps link',
+  }
+};
+
+function setLang(lang) {
+  currentLang = lang;
+  const t = T[lang];
+  document.documentElement.setAttribute('lang', lang);
+  document.documentElement.setAttribute('dir', t.dir);
+  document.getElementById('btn-ar').classList.toggle('active', lang==='ar');
+  document.getElementById('btn-en').classList.toggle('active', lang==='en');
+
+  document.getElementById('lbl-brand').textContent = t.brand;
+  document.getElementById('lbl-brand-sub').textContent = t.brandSub;
+  document.getElementById('sl-1').textContent = t.sl1;
+  document.getElementById('sl-2').textContent = t.sl2;
+  document.getElementById('sl-3').textContent = t.sl3;
+  document.getElementById('sl-4').textContent = t.sl4;
+  document.getElementById('s1-title').textContent = t.s1;
+  document.getElementById('s2-title').textContent = t.s2;
+  document.getElementById('s3-title').textContent = t.s3;
+  document.getElementById('s3-notes-title').textContent = t.s3notes;
+  document.getElementById('lbl-mname').textContent = t.mname;
+  document.getElementById('lbl-mphone').textContent = t.mphone;
+  document.getElementById('lbl-mcr').textContent = t.mcr;
+  document.getElementById('lbl-memail').textContent = t.memail;
+  document.getElementById('lbl-mtype').textContent = t.mtype;
+  document.getElementById('lbl-mbank').textContent = t.mbank;
+  document.getElementById('lbl-machine-type').textContent = t.machineType;
+  document.getElementById('lbl-integration-type').textContent = t.integrationType;
+  document.getElementById('lbl-city').textContent = t.city;
+  document.getElementById('lbl-district').textContent = t.district;
+  document.getElementById('lbl-address').textContent = t.address;
+  document.getElementById('lbl-terminals').textContent = t.terminals;
+  document.getElementById('lbl-install').textContent = t.install;
+  document.getElementById('lbl-gmaps').textContent = t.gmaps;
+  document.getElementById('h-memail').textContent = t.h_memail;
+  document.getElementById('lbl-doc-info').textContent = t.docInfo;
+  document.getElementById('lbl-upload-prog').textContent = t.uploadProg;
+  document.getElementById('notes').placeholder = t.notes;
+  document.getElementById('lbl-next1').textContent = t.next;
+  document.getElementById('lbl-next2').textContent = t.next;
+  document.getElementById('lbl-back2').textContent = t.back;
+  document.getElementById('lbl-back3').textContent = t.back;
+  document.getElementById('lbl-submit').textContent = t.submit;
+  document.getElementById('lbl-success-title').textContent = t.successTitle;
+  document.getElementById('lbl-success-body').textContent = t.successBody;
+  document.getElementById('opt-select').textContent = t.optSelect;
+  document.getElementById('opt-charity').textContent = t.optCharity;
+  document.getElementById('opt-self-donate').textContent = t.optSelfDonate;
+  document.getElementById('opt-self-sell').textContent = t.optSelfSell;
+  document.getElementById('opt-other-type').textContent = t.optOther;
+  document.getElementById('opt-machine-select').textContent = t.optMachineSelect;
+  document.getElementById('opt-integration-select').textContent = t.optIntSelect;
+  document.getElementById('e-mname').textContent = t.eMname;
+  document.getElementById('e-mphone').textContent = t.eMphone;
+  document.getElementById('e-mcr').textContent = t.eMcr;
+  document.getElementById('e-mtype').textContent = t.eMtype;
+  document.getElementById('e-machine-type').textContent = t.eMachine;
+  document.getElementById('e-integration-type').textContent = t.eIntg;
+  document.getElementById('e-city').textContent = t.eCity;
+  document.getElementById('e-address').textContent = t.eAddress;
+  document.getElementById('e-terminals').textContent = t.eTerminals;
+  document.getElementById('e-install').textContent = t.eInstall;
+  document.getElementById('e-gmaps').textContent = t.eGmaps;
+
+  renderFileCards();
+}
+
+// ── STEPS ──
+function setStep(n) {
+  [1,2,3,4].forEach(i => {
+    document.getElementById('screen-'+i).classList.toggle('active', i===n);
+    const step = document.getElementById('step-'+i);
+    step.classList.remove('active','done');
+    if (i < n) step.classList.add('done');
+    if (i === n) step.classList.add('active');
+    if (i < n) {
+      const sc = document.getElementById('sc-'+i);
+      sc.innerHTML = '<i class="ti ti-check" style="font-size:12px"></i>';
+    } else if (i > n) {
+      document.getElementById('sc-'+i).textContent = i;
+    }
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ── VALIDATION ──
+function validateStep1() {
+  let ok = true;
+  const name    = document.getElementById('merchant-name').value.trim();
+  const phone   = document.getElementById('merchant-phone').value.trim();
+  const cr      = document.getElementById('merchant-cr').value.trim();
+  const type    = document.getElementById('merchant-type').value;
+  const machine = document.getElementById('machine-type').value;
+  const intg    = document.getElementById('integration-type').value;
+
+  setFieldValid('f-merchant-name',      !!name);
+  setFieldValid('f-merchant-phone',     /^05\d{8}$/.test(phone));
+  setFieldValid('f-merchant-cr',        cr.length >= 7);
+  setFieldValid('f-merchant-type',      !!type);
+  setFieldValid('f-machine-type',       !!machine);
+  setFieldValid('f-integration-type',   !!intg);
+
+  if (!name || !/^05\d{8}$/.test(phone) || cr.length < 7 || !type || !machine || !intg) ok = false;
+  return ok;
+}
+
+function validateStep2() {
+  let ok = true;
+  const city    = document.getElementById('city').value;
+  const address = document.getElementById('address').value.trim();
+  const terminals = document.getElementById('terminal-count').value;
+  const date    = document.getElementById('install-date').value;
+  const gmaps   = document.getElementById('gmaps-link').value.trim();
+
+  setFieldValid('f-city',           !!city);
+  setFieldValid('f-address',        !!address);
+  setFieldValid('f-terminal-count', !!terminals);
+  setFieldValid('f-install-date',   !!date);
+  setFieldValid('f-gmaps',          !!gmaps);
+
+  if (!city || !address || !terminals || !date || !gmaps) ok = false;
+  return ok;
+}
+
+function setFieldValid(fieldId, valid) {
+  const f = document.getElementById(fieldId);
+  if (f) f.classList.toggle('invalid', !valid);
+}
+
+function goNext(step) {
+  if (step === 1 && !validateStep1()) return;
+  if (step === 2 && !validateStep2()) return;
+  setStep(step + 1);
+  if (step + 1 === 3) renderFileCards();
+}
+function goBack(step) { setStep(step - 1); }
+
+// ── FILE CARDS ──
+function renderFileCards() {
+  const t = T[currentLang];
+  const grid = document.getElementById('files-grid');
+  grid.innerHTML = '';
+  const done = Object.keys(uploads).filter(k => uploads[k]).length;
+  const reqDone = DOCS.filter(d=>d.req && uploads[d.id]).length;
+  document.getElementById('upload-count').textContent = done + ' / ' + DOCS.length;
+  document.getElementById('upload-bar').style.width = Math.round((done/DOCS.length)*100) + '%';
+
+  DOCS.forEach(doc => {
+    const isUp = !!uploads[doc.id];
+    const card = document.createElement('div');
+    card.className = 'file-card' + (isUp ? ' uploaded' : '');
+    card.onclick = () => openFilePicker(doc.id);
+
+    const label = currentLang==='ar' ? doc.ar : doc.en;
+    const hint  = isUp ? (uploads[doc.id]||'') : (currentLang==='ar' ? doc.hint_ar : doc.hint_en);
+    const badgeClass = isUp ? 'badge-ok' : (doc.req ? 'badge-req' : 'badge-opt');
+    const badgeText  = isUp ? t.uploaded : (doc.req ? t.req : t.opt);
+
+    card.innerHTML = `
+      <span class="file-badge ${badgeClass}">${badgeText}</span>
+      <div class="file-card-icon"><i class="ti ${doc.icon}"></i></div>
+      <div class="file-card-name">${label}</div>
+      <div class="file-card-hint">${isUp ? '<i class="ti ti-check" style="font-size:11px"></i> ' + hint : hint}</div>
+    `;
+    grid.appendChild(card);
+  });
+
+  const submitBtn = document.getElementById('btn-submit');
+  submitBtn.disabled = reqDone < REQ_COUNT;
+}
+
+function openFilePicker(docId) {
+  activeDocId = docId;
+  const inp = document.getElementById('file-input');
+  inp.value = '';
+  inp.click();
+}
+
+document.getElementById('file-input').addEventListener('change', function() {
+  if (!this.files || !this.files[0]) return;
+  const file = this.files[0];
+  if (file.size > 10 * 1024 * 1024) { showToast('حجم الملف يتجاوز 10 ميغابايت'); return; }
+  uploads[activeDocId] = file.name;
+  renderFileCards();
+  showToast(T[currentLang].toastFile(file.name));
+});
+
+// ── SUBMIT ──
+function handleSubmit() {
+  const t = T[currentLang];
+  const refCode = 'RBH-' + Date.now().toString(36).toUpperCase().slice(-6);
+
+  const name      = document.getElementById('merchant-name').value;
+  const phone     = document.getElementById('merchant-phone').value;
+  const cr        = document.getElementById('merchant-cr').value;
+  const city      = document.getElementById('city').value;
+  const machine   = document.getElementById('machine-type').value;
+  const intg      = document.getElementById('integration-type').value;
+  const docCount  = Object.keys(uploads).filter(k=>uploads[k]).length;
+
+  document.getElementById('summary-card').innerHTML = `
+    <div class="summary-title">${t.sl1 + ' & ' + t.sl3}</div>
+    <div class="summary-row"><span>${t.sumMerchant}</span><span>${name}</span></div>
+    <div class="summary-row"><span>${t.sumPhone}</span><span>${phone}</span></div>
+    <div class="summary-row"><span>${t.sumCR}</span><span>${cr}</span></div>
+    <div class="summary-row"><span>${t.sumCity}</span><span>${city}</span></div>
+    <div class="summary-row"><span>${t.sumMachine}</span><span>${machine}</span></div>
+    <div class="summary-row"><span>${t.sumIntg}</span><span>${intg}</span></div>
+    <div class="summary-row"><span>${t.sumDocs}</span><span class="ok">${t.sumFilesVal(docCount)}</span></div>
+  `;
+  document.getElementById('ref-code-text').textContent = refCode;
+  setStep(4);
+}
+
+function copyRef() {
+  const code = document.getElementById('ref-code-text').textContent;
+  navigator.clipboard.writeText(code).then(() => showToast(T[currentLang].toastCopied));
+}
+
+// ── TOAST ──
+let toastTimer;
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
+}
+
+// Init
+renderFileCards();
+</script>
+</body>
+</html>
